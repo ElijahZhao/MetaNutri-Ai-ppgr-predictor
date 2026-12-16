@@ -1117,7 +1117,14 @@ def main() -> None:
     LANG["code"] = _current_code()
     lang = LANG["code"]
 
-    model = load_model()
+    try:
+        model = load_model()
+    except Exception:
+        st.error(
+            "模型文件缺失或损坏，无法启动分析。 / "
+            "Model files are missing or corrupted; analysis cannot start."
+        )
+        st.stop()
     meta = model.meta
     lopo = meta["lopo_metrics"]
     bounds = meta["ui"]["bounds"]
