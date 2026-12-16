@@ -78,11 +78,17 @@ test_app.py           headless AppTest smoke test
 inference.py          model loading, prediction, TreeSHAP, curve reconstruction
 model/                frozen boosters + preprocessing metadata
 assets/               bundled results for the external-validation panel
-requirements.txt      pinned demo dependencies
 src/                  provenance copy of the parent's research/src/
 reports/              provenance copy of the parent's research/reports/
 experiments/          provenance copy of the parent's research/experiments/
 data/README.md        data provenance and download instructions
+scripts/check_sync.py drift check against the parent repository
+.devcontainer/        Python 3.12 dev container
+requirements.txt      pinned demo dependencies
+NOTICE.md             layered licensing (MIT code / CC BY-NC-SA 4.0 derived data)
+CITATION.cff          citation metadata
+SECURITY.md           security policy
+CONTRIBUTING.md       contribution guide
 ```
 
 ## 🛠️ Tech stack

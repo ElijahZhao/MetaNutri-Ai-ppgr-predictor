@@ -78,11 +78,17 @@ test_app.py           无头 AppTest 冒烟测试
 inference.py          模型加载、预测、TreeSHAP、曲线重建
 model/                冻结的提升器与预处理元数据
 assets/               外部验证面板所需的结果
-requirements.txt      锁定的演示依赖
 src/                  父仓 research/src/ 的溯源副本
 reports/              父仓 research/reports/ 的溯源副本
 experiments/          父仓 research/experiments/ 的溯源副本
 data/README.md        数据来源与下载说明
+scripts/check_sync.py 与父仓的逐文件一致性校验
+.devcontainer/        Python 3.12 开发容器
+requirements.txt      锁定的演示依赖
+NOTICE.md             分层许可（MIT 代码 / CC BY-NC-SA 4.0 衍生数据）
+CITATION.cff          引用元数据
+SECURITY.md           安全策略
+CONTRIBUTING.md       贡献指南
 ```
 
 ## 🛠️ 技术栈
