@@ -6,7 +6,7 @@
 
 # 🩸 PPGR Predictor
 
-**餐后血糖反应预测 —— XGBoost + 留一受试者交叉验证**
+**餐后血糖反应预测：XGBoost + 留一受试者验证**
 
 [![在线演示](https://img.shields.io/badge/Streamlit-%E5%9C%A8%E7%BA%BF%E6%BC%94%E7%A4%BA-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](https://metanutri-ai-ppgr-predictor.streamlit.app/)
 [![CI](https://github.com/ElijahZhao/MetaNutri-Ai-ppgr-predictor/actions/workflows/ci.yml/badge.svg)](https://github.com/ElijahZhao/MetaNutri-Ai-ppgr-predictor/actions/workflows/ci.yml)
@@ -21,21 +21,21 @@
 
 </div>
 
-根据一餐的**宏量营养素构成**加上少量**受试者级临床特征**，预测餐后 **2 小时血糖反应（PPGR）**。
+根据一餐的宏量营养素构成加上少量受试者级临床特征，预测餐后 2 小时血糖反应（PPGR）。
 
-模型基于 [CGMacros](https://physionet.org/content/cgmacros/1.0.0/)（45 名受试者，1,557 餐）训练，采用**留一受试者交叉验证（LOPO）**——每一次预测的对象都是模型从未见过的人。
+模型在 [CGMacros](https://physionet.org/content/cgmacros/1.0.0/)（45 名受试者，1,557 餐）上训练，用留一受试者验证（LOPO），每次预测的对象都是模型没见过的受试者。
 
-> **一句话看点：** LOPO 早餐——**AUC r = 0.890**、**iAUC r = 0.655**，复现了已发表的 CGMacros 基线。同一冻结模型迁移到另一队列后 **iAUC r = 0.23**；为什么掉这么多，正是[测量信度预印本](https://doi.org/10.21203/rs.3.rs-11558064/v1)讨论的问题。
+> LOPO 早餐 **AUC r = 0.890**、**iAUC r = 0.655**，与已发表的 CGMacros 基线一致。同一冻结模型迁移到另一队列后 **iAUC r = 0.23**；[测量信度预印本](https://doi.org/10.21203/rs.3.rs-11558064/v1)讨论的就是原因。
 
 **在线演示：** <https://metanutri-ai-ppgr-predictor.streamlit.app/> · **父平台：** <https://meta-nutri-ai.vercel.app/>
 
 ## ✨ 核心亮点
 
-- **真实的预测性能。** 早餐 LOPO AUC *r* = 0.890、iAUC *r* = 0.655；全部餐次 AUC *r* = 0.838、iAUC *r* = 0.451。
-- **无受试者泄漏。** 严格留一受试者；缺失值填补与标准化只使用训练折统计量。
-- **跨队列结果如实披露。** AUC 可部分迁移到 BIG IDEAs（*r* = 0.569），而 iAUC 与峰值升高跌至约 0.22——如实报告，不做隐藏。
-- **精确解释。** 通过 XGBoost `pred_contribs` 给出每餐的 TreeSHAP 贡献。
-- **单向溯源。** 32 个策展文件从父仓 `research/` 模块复制，并由 CI 逐字节校验。
+- 早餐在 LOPO 下 AUC *r* = 0.890、iAUC *r* = 0.655；全部餐次为 0.838 与 0.451。
+- 全程留一受试者验证，缺失值填补与标准化只用训练折的统计量。
+- AUC 可部分迁移到 BIG IDEAs（*r* = 0.569），iAUC 与峰值升高掉到约 0.22；报告里如实写了，没有藏。
+- 每餐都有精确的 TreeSHAP 贡献，来自 XGBoost `pred_contribs`。
+- 32 个策展文件从父仓 `research/` 复制，由 CI 逐字节校验。
 
 ## 📸 效果预览
 
@@ -68,7 +68,7 @@ streamlit run app.py
 python test_app.py
 ```
 
-它用 Streamlit `AppTest` 启动 `app.py`，点击 **Predict**，断言三个预测与 TreeSHAP 面板正常渲染——无需服务器与网络。
+它用 Streamlit `AppTest` 启动 `app.py`，点击 **Predict**，断言三个预测与 TreeSHAP 面板正常渲染，无需服务器与网络。
 
 ## 📁 目录结构
 
@@ -142,9 +142,9 @@ BIG IDEAs 使用不同的 CGM 设备（Dexcom G6）、自由生活的饮食记�
 
 | 仓库 | 角色 | 在线 |
 |---|---|---|
-| [`MetaNutri---AI-`](https://github.com/ElijahZhao/MetaNutri---AI-) | 父仓库——全栈平台 + 训练与评估这些模型的 `research/` 模块；托管预印本① | <https://meta-nutri-ai.vercel.app> |
-| **本仓库** | 部署壳——Streamlit 演示，由父仓库单向再生成 | <https://metanutri-ai-ppgr-predictor.streamlit.app> |
-| [`MetaNutri-Ai-RAG`](https://github.com/ElijahZhao/MetaNutri-Ai-RAG) | 独立研究仓——基于官方中文营养数据的 NutriQA 基准；托管预印本②（[DOI `10.21203/rs.3.rs-11565315/v1`](https://doi.org/10.21203/rs.3.rs-11565315/v1)） | <https://metanutri-ai-rag-question-answering.streamlit.app> |
+| [`MetaNutri---AI-`](https://github.com/ElijahZhao/MetaNutri---AI-) | 父仓库：全栈平台 + 训练与评估这些模型的 `research/` 模块；托管预印本① | <https://meta-nutri-ai.vercel.app> |
+| **本仓库** | 部署壳：Streamlit 演示，由父仓库单向再生成 | <https://metanutri-ai-ppgr-predictor.streamlit.app> |
+| [`MetaNutri-Ai-RAG`](https://github.com/ElijahZhao/MetaNutri-Ai-RAG) | 独立研究仓：基于官方中文营养数据的 NutriQA 基准；托管预印本②（[DOI `10.21203/rs.3.rs-11565315/v1`](https://doi.org/10.21203/rs.3.rs-11565315/v1)） | <https://metanutri-ai-rag-question-answering.streamlit.app> |
 
 **数据流单向：** 父仓库 → 本仓库，没有回流。运行时两者互不调用：无 API 调用、无共享包、无数据交换。
 
@@ -164,13 +164,13 @@ BIG IDEAs 使用不同的 CGM 设备（Dexcom G6）、自由生活的饮食记�
 
 仅早餐列复现了 CGMacros 论文自身的基线（AUC *r* ≈ 0.89，iAUC *r* ≈ 0.64）；全部餐次列是本项目对午餐、晚餐与加餐的扩展。参考基线被模型大幅甩开正是要点：仅碳水计数几乎解释不了受试者特异反应。
 
-把合并相关系数拆开可以看出，AUC 的高 *r* 主要来自组间成分，而 iAUC 的组内与组间成分几乎相等——因此 iAUC 更接近真实的餐食级信号。各目标的中位数分割 ROC-AUC 在 0.74–0.96 之间。详见[技术报告](reports/technical_report.pdf) §4.5。
+把合并相关系数拆开可以看出，AUC 的高 *r* 主要来自组间成分，而 iAUC 的组内与组间成分几乎相等，因此 iAUC 更接近餐食级信号。各目标的中位数分割 ROC-AUC 在 0.74–0.96 之间。详见[技术报告](reports/technical_report.pdf) §4.5。
 
 保形区间的边际覆盖率接近名义值（0.800 / 0.898），但区间偏宽，且对少数个体覆盖不足（§4.6）。受试者随机截距混合效应模型给出 ICC：AUC 0.69、iAUC 0.33（§4.7）。
 
 ## 🌍 外部验证（BIG IDEAs）
 
-冻结的 CGMacros 模型在**不重新训练**的情况下应用于 [BIG IDEAs](https://physionet.org/content/big-ideas-glycemic-wearable/1.1.2/)——16 名受试者、656 餐，不同的 CGM 设备（Dexcom G6）、自由生活饮食记录，仅使用两个数据集共享的五个特征。
+冻结的 CGMacros 模型应用于 [BIG IDEAs](https://physionet.org/content/big-ideas-glycemic-wearable/1.1.2/)，不做重新训练：16 名受试者、656 餐，不同的 CGM 设备（Dexcom G6）与自由生活饮食记录，只使用两个数据集共享的五个特征。
 
 | 协议（5 个共享特征） | 2-h iAUC r | 2-h AUC r | 峰值 r |
 |---|---|---|---|
@@ -183,11 +183,11 @@ AUC 可部分迁移；iAUC 与峰值升高崩塌，而仅碳水的 Ridge 在这�
 
 ## ⚙️ 工作原理
 
-- **特征** —— 餐食：碳水 / 蛋白质 / 脂肪 / 纤维（g）、进餐时血糖。受试者：年龄、性别、BMI、HbA1c、空腹血糖、空腹胰岛素、HOMA-IR（推导）、甘油三酯、总胆固醇、HDL、非 HDL、LDL、VLDL、Chol/HDL。
-- **目标** —— 高于基线的 2 小时增量 AUC、2 小时总 AUC、血糖峰值升高。
-- **模型** —— XGBoost，每个目标一个提升器，`max_depth=1`、`n_estimators=80`、`learning_rate=0.2`。
-- **协议** —— 留一受试者。缺失特征用训练折中位数填补、用训练折统计量标准化，确保不从留出受试者泄漏信息。
-- **解释** —— 精确 TreeSHAP 值。
+- 特征：餐食的碳水 / 蛋白质 / 脂肪 / 纤维（g）与进餐时血糖；受试者的年龄、性别、BMI、HbA1c、空腹血糖、空腹胰岛素、HOMA-IR（推导）、甘油三酯、总胆固醇、HDL、非 HDL、LDL、VLDL、Chol/HDL。
+- 目标：高于基线的 2 小时增量 AUC、2 小时总 AUC、血糖峰值升高。
+- 模型：XGBoost，每个目标一个提升器，`max_depth=1`、`n_estimators=80`、`learning_rate=0.2`。
+- 协议：留一受试者。缺失特征用训练折中位数填补、用训练折统计量标准化，不从留出受试者泄漏信息。
+- 解释：精确 TreeSHAP 值。
 
 ## 🔁 重训与复现
 
@@ -227,11 +227,11 @@ python src/train_final.py        # 导出可部署模型
 
 ## 📄 数据与许可
 
-**许可是分层的——见 [NOTICE.md](NOTICE.md)。** 代码（`app.py`、`inference.py`、`src/`、`test_app.py`）为 **MIT**。由数据集计算得到的一切（`model/*.json`、`experiments/*.csv`、`assets/*`、`reports/*`）为 **CC BY-NC-SA 4.0**。仓库根目录的 [LICENSE](LICENSE) 为 MIT 文本，仅覆盖代码层。
+许可分层；见 [NOTICE.md](NOTICE.md)。代码（`app.py`、`inference.py`、`src/`、`test_app.py`）为 **MIT**。由数据集计算得到的一切（`model/*.json`、`experiments/*.csv`、`assets/*`、`reports/*`）为 **CC BY-NC-SA 4.0**。仓库根目录的 [LICENSE](LICENSE) 为 MIT 文本，仅覆盖代码层。
 
-[CGMacros](https://physionet.org/content/cgmacros/1.0.0/) —— PhysioNet，DOI [10.13026/3z8q-x658](https://doi.org/10.13026/3z8q-x658)，**CC BY-NC-SA 4.0**。原始数据不在本仓库分发；由 `src/download_data.py` 下载。由其衍生的模型以相同许可分发，并注明原作者。
+[CGMacros](https://physionet.org/content/cgmacros/1.0.0/) 来自 PhysioNet，DOI [10.13026/3z8q-x658](https://doi.org/10.13026/3z8q-x658)，**CC BY-NC-SA 4.0**。原始数据不在本仓库分发；由 `src/download_data.py` 下载。由其衍生的模型以相同许可分发，并注明原作者。
 
-外部验证使用 [BIG IDEAs](https://physionet.org/content/big-ideas-glycemic-wearable/1.1.2/) —— PhysioNet，DOI [10.13026/zthx-5212](https://doi.org/10.13026/zthx-5212)，**ODC-By 1.0**。
+外部验证使用 [BIG IDEAs](https://physionet.org/content/big-ideas-glycemic-wearable/1.1.2/)（PhysioNet，DOI [10.13026/zthx-5212](https://doi.org/10.13026/zthx-5212)，**ODC-By 1.0**）。
 
 ## ⚠️ 局限
 

@@ -6,7 +6,7 @@
 
 # 🩸 PPGR Predictor
 
-**Postprandial glucose-response prediction — XGBoost with leave-one-subject-out validation.**
+**Postprandial glucose-response prediction, with XGBoost and leave-one-subject-out validation.**
 
 [![Live demo](https://img.shields.io/badge/Live_demo-Streamlit-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](https://metanutri-ai-ppgr-predictor.streamlit.app/)
 [![CI](https://github.com/ElijahZhao/MetaNutri-Ai-ppgr-predictor/actions/workflows/ci.yml/badge.svg)](https://github.com/ElijahZhao/MetaNutri-Ai-ppgr-predictor/actions/workflows/ci.yml)
@@ -21,21 +21,21 @@
 
 </div>
 
-Predicting the **2-hour postprandial glucose response (PPGR)** to a meal from its macronutrient composition plus a handful of subject-level clinical features.
+Predicting the 2-hour postprandial glucose response (PPGR) to a meal from its macronutrient composition plus a handful of subject-level clinical features.
 
-Trained on [CGMacros](https://physionet.org/content/cgmacros/1.0.0/) (45 subjects, 1,557 meals) and validated **leave-one-subject-out (LOPO)** — every prediction is made for a person the model has never seen.
+Trained on [CGMacros](https://physionet.org/content/cgmacros/1.0.0/) (45 subjects, 1,557 meals) and validated leave-one-subject-out, so every prediction is made for a person the model has never seen.
 
-> **Headline:** LOPO breakfast — **AUC r = 0.890**, **iAUC r = 0.655**, reproducing the published CGMacros baseline. The same frozen model transferred to another cohort gives **iAUC r = 0.23**; why it drops is the subject of the [measurement-reliability preprint](https://doi.org/10.21203/rs.3.rs-11558064/v1).
+> LOPO breakfast gives **AUC r = 0.890** and **iAUC r = 0.655**, matching the published CGMacros baseline. The same frozen model moved to another cohort gives **iAUC r = 0.23**; the [measurement-reliability preprint](https://doi.org/10.21203/rs.3.rs-11558064/v1) is about why.
 
 **Live demo:** <https://metanutri-ai-ppgr-predictor.streamlit.app/> · **Parent platform:** <https://meta-nutri-ai.vercel.app/>
 
 ## ✨ Highlights
 
-- **Real predictive performance.** Breakfast LOPO AUC *r* = 0.890 and iAUC *r* = 0.655; across all meal types AUC *r* = 0.838 and iAUC *r* = 0.451.
-- **No subject leakage.** Strict leave-one-subject-out; missing values are imputed and standardised with training-fold statistics only.
-- **Cross-cohort honesty.** AUC transfers partially to BIG IDEAs (*r* = 0.569), while iAUC and peak rise collapse to ≈ 0.22 — reported rather than hidden.
-- **Exact explanations.** Per-meal TreeSHAP contributions via XGBoost `pred_contribs`.
-- **One-way provenance.** The 32 curated files are copied from the parent `research/` module and checked byte-for-byte in CI.
+- Breakfast under LOPO reaches AUC *r* = 0.890 and iAUC *r* = 0.655; across all meal types those become 0.838 and 0.451.
+- Validation is leave-one-subject-out throughout, and missing values are imputed and standardised with training-fold statistics only.
+- AUC transfers partially to BIG IDEAs (*r* = 0.569), while iAUC and peak rise drop to about 0.22, which the report states rather than hides.
+- Each meal gets exact TreeSHAP contributions through XGBoost `pred_contribs`.
+- The 32 curated files are copied from the parent `research/` module and checked byte-for-byte in CI.
 
 ## 📸 Preview
 
@@ -68,7 +68,7 @@ Run the headless smoke test:
 python test_app.py
 ```
 
-It boots `app.py` with Streamlit's `AppTest` harness, presses **Predict**, and asserts that the three predictions and the TreeSHAP panel render — no server and no network required.
+It boots `app.py` with Streamlit's `AppTest` harness, presses **Predict**, and asserts that the three predictions and the TreeSHAP panel render. No server and no network needed.
 
 ## 📁 Project structure
 
@@ -142,9 +142,9 @@ This repository is a regenerated deployment copy and does **not** maintain a sep
 
 | Repository | Role | Live |
 |---|---|---|
-| [`MetaNutri---AI-`](https://github.com/ElijahZhao/MetaNutri---AI-) | Parent — full-stack platform plus the `research/` module that trained and evaluated these models; hosts preprint ① | <https://meta-nutri-ai.vercel.app> |
-| **This repository** | Deployment shell — Streamlit demo, regenerated one-way from the parent | <https://metanutri-ai-ppgr-predictor.streamlit.app> |
-| [`MetaNutri-Ai-RAG`](https://github.com/ElijahZhao/MetaNutri-Ai-RAG) | Independent research repo — NutriQA benchmark over Chinese nutrition data; hosts preprint ② ([DOI `10.21203/rs.3.rs-11565315/v1`](https://doi.org/10.21203/rs.3.rs-11565315/v1)) | <https://metanutri-ai-rag-question-answering.streamlit.app> |
+| [`MetaNutri---AI-`](https://github.com/ElijahZhao/MetaNutri---AI-) | Parent: full-stack platform plus the `research/` module that trained and evaluated these models; hosts preprint ① | <https://meta-nutri-ai.vercel.app> |
+| **This repository** | Deployment shell: Streamlit demo, regenerated one-way from the parent | <https://metanutri-ai-ppgr-predictor.streamlit.app> |
+| [`MetaNutri-Ai-RAG`](https://github.com/ElijahZhao/MetaNutri-Ai-RAG) | Independent research repo: NutriQA benchmark over Chinese nutrition data; hosts preprint ② ([DOI `10.21203/rs.3.rs-11565315/v1`](https://doi.org/10.21203/rs.3.rs-11565315/v1)) | <https://metanutri-ai-rag-question-answering.streamlit.app> |
 
 **Flow is one way:** the parent → this repository. Nothing flows back, and the two do not interact at runtime: no API calls, no shared package, no data exchange.
 
@@ -164,13 +164,13 @@ This repository is a regenerated deployment copy and does **not** maintain a sep
 
 The breakfast column reproduces the CGMacros paper's own baseline (AUC *r* ≈ 0.89, iAUC *r* ≈ 0.64); the all-meals column extends it to lunch, dinner and snacks. The baselines underperforming by a wide margin is the point: a carbohydrate count alone explains almost none of the subject-specific response.
 
-Splitting the pooled correlation shows that AUC's high *r* is driven mainly by the between-subject component, whereas iAUC's within- and between-subject components are nearly equal — making iAUC the more genuinely meal-level signal. Median-split ROC-AUC ranges 0.74–0.96 across targets. Details in §4.5 of the [technical report](reports/technical_report.pdf).
+Splitting the pooled correlation shows that AUC's high *r* is driven mainly by the between-subject component, whereas iAUC's within- and between-subject components are nearly equal, which makes iAUC the more meal-level signal. Median-split ROC-AUC ranges 0.74–0.96 across targets. Details in §4.5 of the [technical report](reports/technical_report.pdf).
 
 Conformal intervals reach marginal coverage close to nominal (0.800 / 0.898), but are wide and under-cover a minority of individuals (§4.6). A subject-random-intercept mixed-effects check gives ICC = 0.69 for AUC and 0.33 for iAUC (§4.7).
 
 ## 🌍 External validation (BIG IDEAs)
 
-The frozen CGMacros model is applied, with **no retraining**, to [BIG IDEAs](https://physionet.org/content/big-ideas-glycemic-wearable/1.1.2/) — 16 subjects, 656 meals, a different CGM device (Dexcom G6), free-living food logs — using only the five features shared by both datasets.
+The frozen CGMacros model is applied to [BIG IDEAs](https://physionet.org/content/big-ideas-glycemic-wearable/1.1.2/) with no retraining: 16 subjects, 656 meals, a different CGM device (Dexcom G6), free-living food logs. Only the five features both datasets share are used.
 
 | Protocol (5 shared features) | 2-h iAUC r | 2-h AUC r | Peak r |
 |---|---|---|---|
@@ -183,11 +183,11 @@ AUC transfers partially; iAUC and peak rise collapse, and a carb-only Ridge regr
 
 ## ⚙️ How it works
 
-- **Features** — meal: carbohydrate / protein / fat / fiber (g), meal-time glucose. Subject: age, sex, BMI, HbA1c, fasting glucose, fasting insulin, HOMA-IR (derived), triglycerides, total cholesterol, HDL, non-HDL, LDL, VLDL, Chol/HDL.
-- **Targets** — 2-h incremental AUC above baseline, 2-h total AUC, peak glucose rise.
-- **Model** — XGBoost, one booster per target, `max_depth=1`, `n_estimators=80`, `learning_rate=0.2`.
-- **Protocol** — leave-one-subject-out. Missing features are imputed with training-fold medians and standardised with training-fold statistics, so no information leaks from the held-out subject.
-- **Explanations** — exact TreeSHAP values.
+- Features: meal carbohydrate / protein / fat / fiber (g) and meal-time glucose; subject age, sex, BMI, HbA1c, fasting glucose, fasting insulin, HOMA-IR (derived), triglycerides, total cholesterol, HDL, non-HDL, LDL, VLDL and Chol/HDL.
+- Targets: 2-h incremental AUC above baseline, 2-h total AUC, peak glucose rise.
+- Model: XGBoost, one booster per target, `max_depth=1`, `n_estimators=80`, `learning_rate=0.2`.
+- Protocol: leave-one-subject-out. Missing features are imputed with training-fold medians and standardised with training-fold statistics, so nothing leaks from the held-out subject.
+- Explanations: exact TreeSHAP values.
 
 ## 🔁 Retraining and reproduction
 
@@ -227,11 +227,11 @@ This repository ships a [`CITATION.cff`](CITATION.cff), so GitHub's *Cite this r
 
 ## 📄 Data and license
 
-**Licensing is layered — see [NOTICE.md](NOTICE.md).** Code (`app.py`, `inference.py`, `src/`, `test_app.py`) is **MIT**. Everything computed from the datasets (`model/*.json`, `experiments/*.csv`, `assets/*`, `reports/*`) is **CC BY-NC-SA 4.0**. The repository-level [LICENSE](LICENSE) file is the MIT text and covers the code layer only.
+Licensing is layered; see [NOTICE.md](NOTICE.md). Code (`app.py`, `inference.py`, `src/`, `test_app.py`) is **MIT**. Everything computed from the datasets (`model/*.json`, `experiments/*.csv`, `assets/*`, `reports/*`) is **CC BY-NC-SA 4.0**. The repository-level [LICENSE](LICENSE) file is the MIT text and covers the code layer only.
 
-[CGMacros](https://physionet.org/content/cgmacros/1.0.0/) — PhysioNet, DOI [10.13026/3z8q-x658](https://doi.org/10.13026/3z8q-x658), **CC BY-NC-SA 4.0**. Raw data is not redistributed here; `src/download_data.py` fetches it. Models derived from it are distributed under the same license, with attribution.
+[CGMacros](https://physionet.org/content/cgmacros/1.0.0/) is from PhysioNet under DOI [10.13026/3z8q-x658](https://doi.org/10.13026/3z8q-x658) and **CC BY-NC-SA 4.0**. Raw data is not redistributed here; `src/download_data.py` fetches it. Models derived from it are distributed under the same license, with attribution.
 
-External validation uses [BIG IDEAs](https://physionet.org/content/big-ideas-glycemic-wearable/1.1.2/) — PhysioNet, DOI [10.13026/zthx-5212](https://doi.org/10.13026/zthx-5212), **ODC-By 1.0**.
+External validation uses [BIG IDEAs](https://physionet.org/content/big-ideas-glycemic-wearable/1.1.2/) (PhysioNet, DOI [10.13026/zthx-5212](https://doi.org/10.13026/zthx-5212), **ODC-By 1.0**).
 
 ## ⚠️ Limitations
 
